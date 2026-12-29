@@ -6,6 +6,9 @@ on:
 jobs:
   build:
     runs-on: macos-26
+    defaults:
+      run:
+        working-directory: Orbit
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -37,4 +40,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Orbit-IPA
-          path: Orbit.ipa
+          path: Orbit/Orbit.ipa
