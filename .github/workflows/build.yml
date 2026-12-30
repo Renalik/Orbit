@@ -1,0 +1,59 @@
+name: Build iOS App
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for Simulator (Appetize.io)
+        run: |
+          PROJECT_NAME=$(ls -d *.xcodeproj | head -n 1)
+          SCHEME_NAME="${PROJECT_NAME%.*}"
+          xcodebuild -project "$PROJECT_NAME" \
+            -scheme "$SCHEME_NAME" \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build_sim \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          cd build_sim/Build/Products/Debug-iphonesimulator
+          zip -r ../../../../Orbit-Simulator-Appetize.zip *.app
+
+      - name: Build Unsigned IPA (iPhone / Sideloadly)
+        run: |
+          PROJECT_NAME=$(ls -d *.xcodeproj | head -n 1)
+          SCHEME_NAME="${PROJECT_NAME%.*}"
+          xcodebuild -project "$PROJECT_NAME" \
+            -scheme "$SCHEME_NAME" \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build_ios \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          mkdir -p Payload
+          cp -r build_ios/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r Orbit-iPhone.ipa Payload
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-Builds
+          path: |
+            Orbit-Simulator-Appetize.zip
+            Orbit-iPhone.ipa
