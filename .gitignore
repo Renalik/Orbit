@@ -1,0 +1,42 @@
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+.swiftpm/
+.build/
+
+# Секреты (этап 6: Google OAuth Client ID)
+Config.xcconfig
+
+# macOS
+.DS_Store
+
+# Xcode: прочее
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+timeline.xctimeline
+playground.xcworkspace
+
+# Файлы, которые XcodeGen генерирует из project.yml (источник правды — project.yml)
+Orbit/Info.plist
+Orbit/Orbit.entitlements
+OrbitWidgets/Info.plist
+OrbitWidgets/OrbitWidgets.entitlements
+OrbitScreenTimeReport/Info.plist
+OrbitScreenTimeReport/OrbitScreenTimeReport.entitlements
+OrbitScreenTimeMonitor/Info.plist
+OrbitScreenTimeMonitor/OrbitScreenTimeMonitor.entitlements
+
+# Редакторы
+.idea/
+.vscode/
+*.swp
